@@ -1,0 +1,4 @@
+[
+  {"op": "replace_text", "old": "compound A", "new": "compound A (24 h)", "source": "S1,S4", "reason": "EXAMPLE: add treatment duration stated in the source"},
+  {"op": "set_source", "id": "rel-R2-label", "source": "S2", "reason": "EXAMPLE: attach the evidence id to the relation label"}
+]
