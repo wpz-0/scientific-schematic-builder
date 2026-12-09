@@ -1,0 +1,18 @@
+{
+  "engine": {
+    "pdf": "reportlab-backend",
+    "png": "pillow-backend"
+  },
+  "engine_errors": [],
+  "files": [
+    {
+      "path": "figure.pdf",
+      "kind": "pdf"
+    },
+    {
+      "path": "figure.png",
+      "kind": "png"
+    }
+  ],
+  "dpi": 300
+}
