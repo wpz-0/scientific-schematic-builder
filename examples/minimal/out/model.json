@@ -1,0 +1,230 @@
+{
+  "schema": "sci-figure-model/v1",
+  "case_id": "example-minimal",
+  "input": {
+    "case_json": "case.json",
+    "task_md": "case.json:task"
+  },
+  "materials": [
+    {
+      "id": "M1",
+      "path": "materials/notes.md",
+      "type": "md",
+      "note": "EXAMPLE fictional notes"
+    },
+    {
+      "id": "M2",
+      "path": "materials/data.csv",
+      "type": "csv",
+      "note": "EXAMPLE fictional measurements"
+    }
+  ],
+  "figure": {
+    "id": "Figure 1",
+    "title": "Compound A inhibits KINASE2 and reduces MARKER1 (example)",
+    "width_mm": 183,
+    "height_mm": 105,
+    "font_size_pt": 7,
+    "preset": "generic",
+    "font_family": "Arial, Helvetica, sans-serif",
+    "show_notes": false
+  },
+  "sources": {
+    "S1": {
+      "material": "M1",
+      "locator": "Methods summary, sentence 2",
+      "quote": "Compound A inhibits KINASE2."
+    },
+    "S2": {
+      "material": "M1",
+      "locator": "Methods summary, sentence 3",
+      "quote": "KINASE2 activates SUBSTRATE3 by phosphorylation."
+    },
+    "S3": {
+      "material": "M1",
+      "locator": "Methods summary, sentence 4",
+      "quote": "SUBSTRATE3 is located in the nucleus."
+    },
+    "S4": {
+      "material": "M1",
+      "locator": "Methods summary, sentence 5",
+      "quote": "The protein level of MARKER1 was reduced after treatment with compound A, whereas the level of CONTROL4 was unchanged."
+    },
+    "S5": {
+      "material": "M1",
+      "locator": "Data, sentence 2",
+      "quote": "Spheroid size was smaller in KINASE2-knockout (mut) spheroids than in wild-type (wt) spheroids at every time point after treatment."
+    },
+    "S6": {
+      "material": "M2",
+      "locator": "whole table (4 rows, time_h / wt / mut / wt_sd / mut_sd)",
+      "quote": "time_h,wt,mut,wt_sd,mut_sd 0,1.00,1.00,0.05,0.04 24,0.92,0.71,0.05,0.06 48,0.85,0.55,0.06,0.07 72,0.80,0.43,0.06,0.05"
+    }
+  },
+  "entities": [
+    {
+      "id": "E1",
+      "label": "compound A",
+      "kind": "molecule",
+      "source": [
+        "S1"
+      ]
+    },
+    {
+      "id": "E2",
+      "label": "KINASE2",
+      "kind": "protein",
+      "source": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E3",
+      "label": "SUBSTRATE3",
+      "kind": "protein",
+      "source": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "id": "E4",
+      "label": "MARKER1",
+      "kind": "protein",
+      "source": [
+        "S4"
+      ]
+    },
+    {
+      "id": "E5",
+      "label": "CONTROL4",
+      "kind": "protein",
+      "source": [
+        "S4"
+      ]
+    }
+  ],
+  "compartments": [
+    {
+      "id": "C1",
+      "label": "nucleus",
+      "members": [
+        "E3"
+      ],
+      "source": [
+        "S3"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "R1",
+      "from": "E1",
+      "to": "E2",
+      "type": "inhibition",
+      "source": [
+        "S1"
+      ]
+    },
+    {
+      "id": "R2",
+      "from": "E2",
+      "to": "E3",
+      "type": "activation",
+      "label": "phosphorylation",
+      "source": [
+        "S2"
+      ]
+    },
+    {
+      "id": "R3",
+      "from": "E1",
+      "to": "E4",
+      "type": "inhibition",
+      "label": "reduced",
+      "source": [
+        "S4"
+      ]
+    },
+    {
+      "id": "R4",
+      "from": "E1",
+      "to": "E5",
+      "type": "association",
+      "label": "unchanged",
+      "source": [
+        "S4"
+      ]
+    }
+  ],
+  "chart": {
+    "type": "line",
+    "x": {
+      "key": "time_h",
+      "label": "Time (h)"
+    },
+    "y": {
+      "label": "Relative spheroid size",
+      "unit": "x (relative to 0 h)"
+    },
+    "series": [
+      {
+        "key": "wt",
+        "label": "wild-type (wt)"
+      },
+      {
+        "key": "mut",
+        "label": "KINASE2-knockout (mut)"
+      }
+    ],
+    "rows": [
+      {
+        "time_h": 0,
+        "wt": 1.0,
+        "mut": 1.0,
+        "wt_sd": 0.05,
+        "mut_sd": 0.04
+      },
+      {
+        "time_h": 24,
+        "wt": 0.92,
+        "mut": 0.71,
+        "wt_sd": 0.05,
+        "mut_sd": 0.06
+      },
+      {
+        "time_h": 48,
+        "wt": 0.85,
+        "mut": 0.55,
+        "wt_sd": 0.06,
+        "mut_sd": 0.07
+      },
+      {
+        "time_h": 72,
+        "wt": 0.8,
+        "mut": 0.43,
+        "wt_sd": 0.06,
+        "mut_sd": 0.05
+      }
+    ],
+    "error": {
+      "key": "sd"
+    },
+    "data_table": "materials/data.csv",
+    "source": [
+      "S5",
+      "S6"
+    ]
+  },
+  "legend": {
+    "items": []
+  },
+  "notes": [],
+  "uncertainty": [
+    "The mechanism between compound A and the reduced MARKER1 level is not stated in the source; it is drawn as an inhibition of MARKER1 protein level, not as a direct molecular binding."
+  ],
+  "human_confirmed": [],
+  "change_records": [],
+  "_path": "C:\\Users\\王鹏祯\\Doubao\\chats\\2026-12-09\\new-chat\\challenge-98e5a474\\submission\\examples\\minimal\\model.json"
+}
