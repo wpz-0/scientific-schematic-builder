@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checks": [
+    {
+      "check": "every entity/relation/compartment/chart cites a source with locator+quote",
+      "result": "pass"
+    },
+    {
+      "check": "legend items cover exactly the relation types drawn",
+      "result": "pass"
+    }
+  ]
+}
