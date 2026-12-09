@@ -1,0 +1,44 @@
+{
+  "_note": "Export presets checked by sci_figure.py 'build'. Values are the commonly published author-guideline limits (verify against the current guide of your target journal). width_mm = printable figure width; min_font_pt / min_line_width_pt = minimum after scaling to width_mm; min_dpi = minimum effective raster resolution; formats = formats the build should export.",
+  "generic": {
+    "width_mm": 183,
+    "min_font_pt": 5,
+    "min_line_width_pt": 0.25,
+    "min_dpi": 300,
+    "formats": ["svg", "pdf", "png"],
+    "note": "Double-column width, RGB, sans-serif text kept as text. Works for most journals and thesis figures."
+  },
+  "nature": {
+    "width_mm": 183,
+    "alt_width_mm": 89,
+    "min_font_pt": 5,
+    "min_line_width_pt": 0.25,
+    "min_dpi": 300,
+    "formats": ["pdf", "eps"],
+    "note": "Nature family: 89 mm (single column) or 183 mm (double column); 5-7 pt Arial/Helvetica; RGB for initial submission."
+  },
+  "cell-press": {
+    "width_mm": 180,
+    "min_font_pt": 6,
+    "min_line_width_pt": 0.5,
+    "min_dpi": 300,
+    "formats": ["pdf", "tiff"],
+    "note": "Cell Press: max 180 mm width... use 6-8 pt; TIFF 300 dpi RGB for figures with images."
+  },
+  "plos": {
+    "width_mm": 166,
+    "min_font_pt": 8,
+    "min_line_width_pt": 0.5,
+    "min_dpi": 300,
+    "formats": ["tif", "eps"],
+    "note": "PLOS: width 5.5-8.5 in... 8-12 pt text; TIFF 300 dpi or EPS."
+  },
+  "thesis-cn": {
+    "width_mm": 160,
+    "min_font_pt": 6,
+    "min_line_width_pt": 0.25,
+    "min_dpi": 300,
+    "formats": ["pdf", "png"],
+    "note": "Generic Chinese thesis / funding proposal: 160 mm text width, 6-9 pt, PDF vector + 300 dpi PNG preview."
+  }
+}
