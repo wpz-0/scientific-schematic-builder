@@ -1,0 +1,13 @@
+{
+  "case_id": "example-minimal",
+  "_note": "EXAMPLE input only. This file demonstrates the interface of the Skill; it is not an official test case.",
+  "task": "Draw an editable mechanism schematic of how compound A acts on MARKER1, with a data chart of spheroid size over time, following the notes and data in materials/.",
+  "materials": ["materials/notes.md", "materials/data.csv"],
+  "output_contract": {
+    "case_id": "string: copy of case_id",
+    "status": "complete | partial | failed",
+    "editable_source": "layered SVG with text kept as text",
+    "exports": "PDF and PNG",
+    "sources": "locator + verbatim quote per element"
+  }
+}
