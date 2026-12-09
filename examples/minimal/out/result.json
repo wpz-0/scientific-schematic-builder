@@ -1,0 +1,317 @@
+{
+  "schema": "sci-figure-result/v1",
+  "case_id": "example-minimal",
+  "status": "complete",
+  "status_note": "",
+  "input": {
+    "case_json": "case.json",
+    "task_md": "case.json:task",
+    "materials": [
+      {
+        "id": "M1",
+        "path": "materials/notes.md",
+        "type": "md",
+        "note": "EXAMPLE fictional notes"
+      },
+      {
+        "id": "M2",
+        "path": "materials/data.csv",
+        "type": "csv",
+        "note": "EXAMPLE fictional measurements"
+      }
+    ]
+  },
+  "main_result": {
+    "figure": {
+      "id": "Figure 1",
+      "title": "Compound A inhibits KINASE2 and reduces MARKER1 (example)",
+      "width_mm": 183,
+      "height_mm": 105,
+      "preset": "generic"
+    },
+    "editable_source": {
+      "path": "figure.svg",
+      "format": "svg",
+      "text_editable": true,
+      "layers": [
+        "layer-canvas",
+        "layer-compartments",
+        "layer-relations",
+        "layer-entities",
+        "layer-chart",
+        "layer-legend",
+        "layer-annotations"
+      ],
+      "raster_images": 0
+    },
+    "exports": [
+      {
+        "path": "figure.pdf",
+        "format": "pdf",
+        "engine": "reportlab-backend",
+        "bytes": 77053,
+        "page_mm": [
+          183.0,
+          105.0
+        ],
+        "pixels": null,
+        "effective_dpi": null,
+        "fonts": [
+          {
+            "font": "/Helvetica",
+            "embedding": "standard-14 (not embedded, viewer-supplied)"
+          },
+          {
+            "font": "/AAAAAA+Arial-BoldMT",
+            "embedding": "embedded"
+          },
+          {
+            "font": "/AAAAAA+ArialMT",
+            "embedding": "embedded"
+          }
+        ],
+        "color_space": "RGB (DeviceRGB)"
+      },
+      {
+        "path": "figure.png",
+        "format": "png",
+        "engine": "pillow-backend",
+        "bytes": 84328,
+        "page_mm": null,
+        "pixels": [
+          2161,
+          1240
+        ],
+        "effective_dpi": 300,
+        "fonts": null,
+        "color_space": null
+      }
+    ],
+    "model": {
+      "path": "model.json",
+      "sha256": "7e3d182adcc4f83b9c1460fb1b18095e767d6ed3d051634b107efc6572768ab6",
+      "schema": "sci-figure-model/v1"
+    }
+  },
+  "sources": {
+    "S1": {
+      "material": "M1",
+      "locator": "Methods summary, sentence 2",
+      "quote": "Compound A inhibits KINASE2."
+    },
+    "S2": {
+      "material": "M1",
+      "locator": "Methods summary, sentence 3",
+      "quote": "KINASE2 activates SUBSTRATE3 by phosphorylation."
+    },
+    "S3": {
+      "material": "M1",
+      "locator": "Methods summary, sentence 4",
+      "quote": "SUBSTRATE3 is located in the nucleus."
+    },
+    "S4": {
+      "material": "M1",
+      "locator": "Methods summary, sentence 5",
+      "quote": "The protein level of MARKER1 was reduced after treatment with compound A, whereas the level of CONTROL4 was unchanged."
+    },
+    "S5": {
+      "material": "M1",
+      "locator": "Data, sentence 2",
+      "quote": "Spheroid size was smaller in KINASE2-knockout (mut) spheroids than in wild-type (wt) spheroids at every time point after treatment."
+    },
+    "S6": {
+      "material": "M2",
+      "locator": "whole table (4 rows, time_h / wt / mut / wt_sd / mut_sd)",
+      "quote": "time_h,wt,mut,wt_sd,mut_sd 0,1.00,1.00,0.05,0.04 24,0.92,0.71,0.05,0.06 48,0.85,0.55,0.06,0.07 72,0.80,0.43,0.06,0.05"
+    }
+  },
+  "evidence": [
+    {
+      "element": "E1",
+      "kind": "entity",
+      "label": "compound A",
+      "sources": [
+        "S1"
+      ]
+    },
+    {
+      "element": "E2",
+      "kind": "entity",
+      "label": "KINASE2",
+      "sources": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "element": "E3",
+      "kind": "entity",
+      "label": "SUBSTRATE3",
+      "sources": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "element": "E4",
+      "kind": "entity",
+      "label": "MARKER1",
+      "sources": [
+        "S4"
+      ]
+    },
+    {
+      "element": "E5",
+      "kind": "entity",
+      "label": "CONTROL4",
+      "sources": [
+        "S4"
+      ]
+    },
+    {
+      "element": "R1",
+      "kind": "relation",
+      "type": "inhibition",
+      "from": "E1",
+      "to": "E2",
+      "label": null,
+      "sources": [
+        "S1"
+      ]
+    },
+    {
+      "element": "R2",
+      "kind": "relation",
+      "type": "activation",
+      "from": "E2",
+      "to": "E3",
+      "label": "phosphorylation",
+      "sources": [
+        "S2"
+      ]
+    },
+    {
+      "element": "R3",
+      "kind": "relation",
+      "type": "inhibition",
+      "from": "E1",
+      "to": "E4",
+      "label": "reduced",
+      "sources": [
+        "S4"
+      ]
+    },
+    {
+      "element": "R4",
+      "kind": "relation",
+      "type": "association",
+      "from": "E1",
+      "to": "E5",
+      "label": "unchanged",
+      "sources": [
+        "S4"
+      ]
+    },
+    {
+      "element": "C1",
+      "kind": "compartment",
+      "label": "nucleus",
+      "members": [
+        "E3"
+      ],
+      "sources": [
+        "S3"
+      ]
+    },
+    {
+      "element": "chart",
+      "kind": "chart",
+      "type": "line",
+      "x": {
+        "key": "time_h",
+        "label": "Time (h)"
+      },
+      "y": {
+        "label": "Relative spheroid size",
+        "unit": "x (relative to 0 h)"
+      },
+      "series": [
+        "wt",
+        "mut"
+      ],
+      "n_rows": 4,
+      "data_table": "materials/data.csv",
+      "sources": [
+        "S5",
+        "S6"
+      ]
+    }
+  ],
+  "provenance": {
+    "generator": "sci_figure.py 1.0.0",
+    "generated_at": "2026-12-09T03:56:49+00:00",
+    "layout": "deterministic longest-path layering + barycentre ordering",
+    "export_engine": {
+      "pdf": "reportlab-backend",
+      "png": "pillow-backend"
+    }
+  },
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "layout_warnings": []
+  },
+  "export_checks": [
+    {
+      "check": "text kept as editable <text> (not paths)",
+      "result": "pass",
+      "detail": "29 text elements"
+    },
+    {
+      "check": "no raster <image> inside the SVG",
+      "result": "pass",
+      "detail": "0 image elements"
+    },
+    {
+      "check": "layers present (canvas/compartments/relations/entities/legend/annotations)",
+      "result": "pass",
+      "detail": "layer-canvas,layer-compartments,layer-relations,layer-entities,layer-chart,layer-legend,layer-annotations"
+    },
+    {
+      "check": "minimum font size >= 5 pt",
+      "result": "pass",
+      "detail": "min 6.0 pt"
+    },
+    {
+      "check": "minimum stroke width >= 0.25 pt",
+      "result": "pass",
+      "detail": "min 0.8503936954305908 pt"
+    },
+    {
+      "check": "PDF page size equals canvas size (mm)",
+      "result": "pass",
+      "detail": "183.0x105.0 mm vs 183.0x105.0 mm"
+    },
+    {
+      "check": "PDF fonts embedded (standard-14 viewer fonts are acceptable but not embedded)",
+      "result": "pass",
+      "detail": "/Helvetica: standard-14 (not embedded, viewer-supplied); /AAAAAA+Arial-BoldMT: embedded; /AAAAAA+ArialMT: embedded"
+    },
+    {
+      "check": "colour space is RGB; convert to CMYK only if the journal requires it",
+      "result": "pass",
+      "detail": "DeviceRGB"
+    },
+    {
+      "check": "PNG effective resolution >= 300 dpi",
+      "result": "pass",
+      "detail": "300 dpi"
+    }
+  ],
+  "uncertainty": [
+    "The mechanism between compound A and the reduced MARKER1 level is not stated in the source; it is drawn as an inhibition of MARKER1 protein level, not as a direct molecular binding."
+  ],
+  "change_records": [],
+  "human_confirmation": []
+}
