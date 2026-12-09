@@ -1,0 +1,141 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "sci-figure-model/v1",
+  "title": "Source-bound scientific schematic model",
+  "description": "Everything drawn by sci_figure.py comes from this model. Every entity, relation, compartment and chart cites a source id that carries a material, a locator and a verbatim quote.",
+  "type": "object",
+  "required": ["schema", "case_id", "sources", "entities", "relations"],
+  "properties": {
+    "schema": {"const": "sci-figure-model/v1"},
+    "case_id": {"type": "string"},
+    "input": {
+      "type": "object",
+      "properties": {
+        "case_json": {"type": "string"},
+        "task_md": {"type": "string"}
+      }
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "path"],
+        "properties": {
+          "id": {"type": "string"},
+          "path": {"type": "string"},
+          "type": {"type": "string"},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "figure": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "default": "Figure 1"},
+        "title": {"type": "string"},
+        "width_mm": {"type": "number", "default": 183},
+        "height_mm": {"type": "number", "default": 110},
+        "font_size_pt": {"type": "number", "default": 7},
+        "font_family": {"type": "string"},
+        "preset": {"type": "string", "default": "generic"},
+        "show_notes": {"type": "boolean", "default": false}
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["material", "locator", "quote"],
+        "properties": {
+          "material": {"type": "string", "description": "id in materials[] or a file name"},
+          "locator": {"type": "string", "description": "page / section / line / table / figure caption"},
+          "quote": {"type": "string", "description": "verbatim text from the material"}
+        }
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "kind", "source"],
+        "properties": {
+          "id": {"type": "string"},
+          "label": {"type": "string"},
+          "kind": {"enum": ["protein", "gene", "molecule", "cell", "process", "step", "sample", "condition", "dataset", "other"]},
+          "source": {"type": "array", "items": {"type": "string"}},
+          "sublabel": {"type": "string"},
+          "fill": {"type": "string"},
+          "stroke": {"type": "string"},
+          "emphasis": {"type": "boolean"},
+          "pos": {"type": "object", "properties": {"x": {"type": "number"}, "y": {"type": "number"}}}
+        }
+      }
+    },
+    "compartments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "members", "source"],
+        "properties": {
+          "id": {"type": "string"},
+          "label": {"type": "string"},
+          "members": {"type": "array", "items": {"type": "string"}},
+          "source": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "from", "to", "type", "source"],
+        "properties": {
+          "id": {"type": "string"},
+          "from": {"type": "string"},
+          "to": {"type": "string"},
+          "type": {"enum": ["activation", "inhibition", "binding", "association", "sequence", "transformation", "regulates", "uncertain"]},
+          "label": {"type": "string"},
+          "source": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "chart": {
+      "type": ["object", "null"],
+      "required": ["type", "x", "y", "series", "rows", "source"],
+      "properties": {
+        "type": {"enum": ["bar", "line"]},
+        "x": {"type": "object", "required": ["key"], "properties": {"key": {"type": "string"}, "label": {"type": "string"}}},
+        "y": {"type": "object", "required": ["key", "label", "unit"], "properties": {"key": {"type": "string"}, "label": {"type": "string"}, "unit": {"type": "string"}}},
+        "series": {"type": "array", "items": {"type": "object", "required": ["key", "label"], "properties": {"key": {"type": "string"}, "label": {"type": "string"}, "color": {"type": "string"}}}},
+        "rows": {"type": "array", "items": {"type": "object"}},
+        "error": {"type": "object", "properties": {"key": {"type": "string"}}},
+        "value_labels": {"type": "boolean"},
+        "legend": {"type": "object"},
+        "data_table": {"type": "string"},
+        "source": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "legend": {
+      "type": "object",
+      "properties": {
+        "items": {"type": "array", "items": {"type": "object", "properties": {"type": {"type": "string"}, "label": {"type": "string"}, "key": {"type": "string"}}}}
+      }
+    },
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "uncertainty": {"type": "array", "items": {"type": "string"}},
+    "human_confirmed": {"type": "array", "items": {"type": "string"}},
+    "change_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["element", "change", "reason"],
+        "properties": {
+          "element": {"type": "string"},
+          "change": {"type": "string"},
+          "reason": {"type": "string"},
+          "source": {"type": "string"}
+        }
+      }
+    }
+  }
+}
