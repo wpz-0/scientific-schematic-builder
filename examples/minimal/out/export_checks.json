@@ -1,0 +1,106 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "check": "text kept as editable <text> (not paths)",
+      "result": "pass",
+      "detail": "29 text elements"
+    },
+    {
+      "check": "no raster <image> inside the SVG",
+      "result": "pass",
+      "detail": "0 image elements"
+    },
+    {
+      "check": "layers present (canvas/compartments/relations/entities/legend/annotations)",
+      "result": "pass",
+      "detail": "layer-canvas,layer-compartments,layer-relations,layer-entities,layer-chart,layer-legend,layer-annotations"
+    },
+    {
+      "check": "minimum font size >= 5 pt",
+      "result": "pass",
+      "detail": "min 6.0 pt"
+    },
+    {
+      "check": "minimum stroke width >= 0.25 pt",
+      "result": "pass",
+      "detail": "min 0.8503936954305908 pt"
+    },
+    {
+      "check": "PDF page size equals canvas size (mm)",
+      "result": "pass",
+      "detail": "183.0x105.0 mm vs 183.0x105.0 mm"
+    },
+    {
+      "check": "PDF fonts embedded (standard-14 viewer fonts are acceptable but not embedded)",
+      "result": "pass",
+      "detail": "/Helvetica: standard-14 (not embedded, viewer-supplied); /AAAAAA+Arial-BoldMT: embedded; /AAAAAA+ArialMT: embedded"
+    },
+    {
+      "check": "colour space is RGB; convert to CMYK only if the journal requires it",
+      "result": "pass",
+      "detail": "DeviceRGB"
+    },
+    {
+      "check": "PNG effective resolution >= 300 dpi",
+      "result": "pass",
+      "detail": "300 dpi"
+    }
+  ],
+  "files": [
+    {
+      "path": "figure.svg",
+      "kind": "editable-source",
+      "bytes": 15396,
+      "text_elements": 29,
+      "layers": [
+        "layer-canvas",
+        "layer-compartments",
+        "layer-relations",
+        "layer-entities",
+        "layer-chart",
+        "layer-legend",
+        "layer-annotations"
+      ],
+      "raster_images": 0,
+      "min_font_pt": 6.0,
+      "min_stroke_pt": 0.8503936954305908
+    },
+    {
+      "path": "figure.pdf",
+      "kind": "export",
+      "bytes": 77053,
+      "page_mm": [
+        183.0,
+        105.0
+      ],
+      "fonts": [
+        {
+          "font": "/Helvetica",
+          "embedding": "standard-14 (not embedded, viewer-supplied)"
+        },
+        {
+          "font": "/AAAAAA+Arial-BoldMT",
+          "embedding": "embedded"
+        },
+        {
+          "font": "/AAAAAA+ArialMT",
+          "embedding": "embedded"
+        }
+      ],
+      "color_space": "RGB (DeviceRGB)",
+      "vector": true
+    },
+    {
+      "path": "figure.png",
+      "kind": "export",
+      "pixels": [
+        2161,
+        1240
+      ],
+      "effective_dpi": 300,
+      "bytes": 84328,
+      "mode": "RGB"
+    }
+  ]
+}
