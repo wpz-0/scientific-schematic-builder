@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="183.00mm" height="105.00mm" viewBox="0 0 183.00 105.00" version="1.1" font-family="Arial, Helvetica, sans-serif">
   <title>Figure 1 Compound A inhibits KINASE2 and reduces MARKER1 (example)</title>
-  <metadata>{"generator": "sci_figure.py 1.0.0", "model_schema": "sci-figure-model/v1", "case_id": "example-minimal", "generated_at": "2026-12-09T03:56:49+00:00", "preset": "generic", "layers": ["canvas", "compartments", "relations", "entities", "chart", "legend", "annotations"]}</metadata>
+  <metadata>{"generator": "sci_figure.py 1.1.0", "model_schema": "sci-figure-model/v1", "case_id": "example-minimal", "generated_at": "2026-12-11T03:37:24+00:00", "preset": "generic", "layers": ["canvas", "compartments", "relations", "entities", "chart", "legend", "annotations"]}</metadata>
   <g id="layer-canvas" inkscape:groupmode="layer" inkscape:label="Canvas">
     <rect x="0.00" y="0.00" width="183.00" height="105.00" fill="#FFFFFF" id="background"/>
   </g>
@@ -14,8 +14,8 @@
     <line x1="43.95" y1="38.64" x2="43.95" y2="41.24" id="rel-R1-tbar" stroke="#1A1A1A" stroke-width="0.700" stroke-linecap="butt"/>
     <path d="M58.61,39.94 H69.35 V52.15 H80.10" fill="none" id="rel-R2" data-source="S2" stroke="#1A1A1A" stroke-width="0.700" stroke-linecap="butt"/>
     <polygon points="80.10,52.15 77.70,53.05 77.70,51.25" fill="#1A1A1A" id="rel-R2-head"/>
-    <rect x="69.75" y="45.39" width="18.81" height="3.21" fill="#FFFFFF" id="rel-R2-label-bg"/>
-    <text x="70.35" y="47.68" font-size="6.5" text-anchor="start" fill="#1A1A1A" font-style="italic" xml:space="preserve" id="rel-R2-label">phosphorylation</text>
+    <rect x="50.14" y="43.75" width="18.81" height="3.21" fill="#FFFFFF" id="rel-R2-label-bg"/>
+    <text x="68.35" y="46.04" font-size="6.5" text-anchor="end" fill="#1A1A1A" font-style="italic" xml:space="preserve" id="rel-R2-label">phosphorylation</text>
     <path d="M22.45,52.15 H33.09 V52.15 H43.74" fill="none" id="rel-R3" data-source="S4" stroke="#1A1A1A" stroke-width="0.700" stroke-linecap="butt"/>
     <line x1="43.74" y1="50.85" x2="43.74" y2="53.45" id="rel-R3-tbar" stroke="#1A1A1A" stroke-width="0.700" stroke-linecap="butt"/>
     <rect x="33.49" y="49.06" width="10.19" height="3.21" fill="#FFFFFF" id="rel-R3-label-bg"/>
