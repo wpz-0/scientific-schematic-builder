@@ -1,6 +1,6 @@
 {
   "engine": {
-    "pdf": "reportlab-backend",
+    "pdf": "stdlib-pdf",
     "png": "pillow-backend"
   },
   "engine_errors": [],
