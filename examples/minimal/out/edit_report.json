@@ -8,10 +8,10 @@
       "op": "replace_text",
       "target": "ent-E1-text",
       "before": "compound A",
-      "after": "compound A (24 h)",
+      "after": "compound A1",
       "source": "S1,S4",
-      "reason": "EXAMPLE: add treatment duration stated in the source",
-      "at": "2026-12-09T03:56:50+00:00"
+      "reason": "EXAMPLE: rename the entity to the name used in the source ; font-size 7 -> 6.3 pt so the new label fits its box",
+      "at": "2026-12-11T03:37:50+00:00"
     },
     {
       "change_id": "CH2",
@@ -21,8 +21,8 @@
       "after": "S2",
       "source": "S2",
       "reason": "EXAMPLE: attach the evidence id to the relation label",
-      "at": "2026-12-09T03:56:50+00:00"
+      "at": "2026-12-11T03:37:50+00:00"
     }
   ],
-  "at": "2026-12-09T03:56:50+00:00"
+  "at": "2026-12-11T03:37:50+00:00"
 }
