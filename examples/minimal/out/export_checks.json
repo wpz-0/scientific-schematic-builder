@@ -34,7 +34,7 @@
     {
       "check": "PDF fonts embedded (standard-14 viewer fonts are acceptable but not embedded)",
       "result": "pass",
-      "detail": "/Helvetica: standard-14 (not embedded, viewer-supplied); /AAAAAA+Arial-BoldMT: embedded; /AAAAAA+ArialMT: embedded"
+      "detail": "/SciFigF1: embedded; /SciFigF2: embedded; /SciFigF3: embedded"
     },
     {
       "check": "colour space is RGB; convert to CMYK only if the journal requires it",
@@ -44,14 +44,14 @@
     {
       "check": "PNG effective resolution >= 300 dpi",
       "result": "pass",
-      "detail": "300 dpi"
+      "detail": "300 dpi, 2161x1240 px"
     }
   ],
   "files": [
     {
       "path": "figure.svg",
       "kind": "editable-source",
-      "bytes": 15396,
+      "bytes": 15394,
       "text_elements": 29,
       "layers": [
         "layer-canvas",
@@ -69,22 +69,23 @@
     {
       "path": "figure.pdf",
       "kind": "export",
-      "bytes": 77053,
+      "bytes": 89063,
+      "inspected_with": "stdlib",
       "page_mm": [
         183.0,
         105.0
       ],
       "fonts": [
         {
-          "font": "/Helvetica",
-          "embedding": "standard-14 (not embedded, viewer-supplied)"
-        },
-        {
-          "font": "/AAAAAA+Arial-BoldMT",
+          "font": "/SciFigF1",
           "embedding": "embedded"
         },
         {
-          "font": "/AAAAAA+ArialMT",
+          "font": "/SciFigF2",
+          "embedding": "embedded"
+        },
+        {
+          "font": "/SciFigF3",
           "embedding": "embedded"
         }
       ],
@@ -99,8 +100,7 @@
         1240
       ],
       "effective_dpi": 300,
-      "bytes": 84328,
-      "mode": "RGB"
+      "bytes": 84705
     }
   ]
 }
