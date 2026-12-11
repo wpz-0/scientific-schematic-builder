@@ -48,8 +48,8 @@
       {
         "path": "figure.pdf",
         "format": "pdf",
-        "engine": "reportlab-backend",
-        "bytes": 77053,
+        "engine": "stdlib-pdf",
+        "bytes": 89063,
         "page_mm": [
           183.0,
           105.0
@@ -58,15 +58,15 @@
         "effective_dpi": null,
         "fonts": [
           {
-            "font": "/Helvetica",
-            "embedding": "standard-14 (not embedded, viewer-supplied)"
-          },
-          {
-            "font": "/AAAAAA+Arial-BoldMT",
+            "font": "/SciFigF1",
             "embedding": "embedded"
           },
           {
-            "font": "/AAAAAA+ArialMT",
+            "font": "/SciFigF2",
+            "embedding": "embedded"
+          },
+          {
+            "font": "/SciFigF3",
             "embedding": "embedded"
           }
         ],
@@ -76,7 +76,7 @@
         "path": "figure.png",
         "format": "png",
         "engine": "pillow-backend",
-        "bytes": 84328,
+        "bytes": 84705,
         "page_mm": null,
         "pixels": [
           2161,
@@ -248,12 +248,28 @@
     }
   ],
   "provenance": {
-    "generator": "sci_figure.py 1.0.0",
-    "generated_at": "2026-12-09T03:56:49+00:00",
+    "generator": "sci_figure.py 1.1.0",
+    "generated_at": "2026-12-11T03:37:25+00:00",
     "layout": "deterministic longest-path layering + barycentre ordering",
     "export_engine": {
-      "pdf": "reportlab-backend",
+      "pdf": "stdlib-pdf",
       "png": "pillow-backend"
+    },
+    "output_contract": {
+      "fields": [
+        "case_id",
+        "status",
+        "editable_source",
+        "exports",
+        "sources"
+      ],
+      "filled": {
+        "case_id": "present",
+        "status": "present",
+        "editable_source": "alias of main_result.editable_source",
+        "exports": "alias of main_result.exports",
+        "sources": "present"
+      }
     }
   },
   "validation": {
@@ -296,7 +312,7 @@
     {
       "check": "PDF fonts embedded (standard-14 viewer fonts are acceptable but not embedded)",
       "result": "pass",
-      "detail": "/Helvetica: standard-14 (not embedded, viewer-supplied); /AAAAAA+Arial-BoldMT: embedded; /AAAAAA+ArialMT: embedded"
+      "detail": "/SciFigF1: embedded; /SciFigF2: embedded; /SciFigF3: embedded"
     },
     {
       "check": "colour space is RGB; convert to CMYK only if the journal requires it",
@@ -306,12 +322,98 @@
     {
       "check": "PNG effective resolution >= 300 dpi",
       "result": "pass",
-      "detail": "300 dpi"
+      "detail": "300 dpi, 2161x1240 px"
     }
   ],
+  "data_mapping": {
+    "data_table": "materials/data.csv",
+    "x": {
+      "key": "time_h",
+      "label": "Time (h)"
+    },
+    "y": {
+      "label": "Relative spheroid size",
+      "unit": "x (relative to 0 h)"
+    },
+    "n_rows": 4,
+    "series": [
+      {
+        "legend_label": "wild-type (wt)",
+        "column": "wt",
+        "color": "#0072B2",
+        "n_values": 4
+      },
+      {
+        "legend_label": "KINASE2-knockout (mut)",
+        "column": "mut",
+        "color": "#D55E00",
+        "n_values": 4
+      }
+    ],
+    "legend_items": 2,
+    "legend_matches_series": true
+  },
   "uncertainty": [
     "The mechanism between compound A and the reduced MARKER1 level is not stated in the source; it is drawn as an inhibition of MARKER1 protein level, not as a direct molecular binding."
   ],
   "change_records": [],
-  "human_confirmation": []
+  "human_confirmation": [],
+  "editable_source": {
+    "path": "figure.svg",
+    "format": "svg",
+    "text_editable": true,
+    "layers": [
+      "layer-canvas",
+      "layer-compartments",
+      "layer-relations",
+      "layer-entities",
+      "layer-chart",
+      "layer-legend",
+      "layer-annotations"
+    ],
+    "raster_images": 0
+  },
+  "exports": [
+    {
+      "path": "figure.pdf",
+      "format": "pdf",
+      "engine": "stdlib-pdf",
+      "bytes": 89063,
+      "page_mm": [
+        183.0,
+        105.0
+      ],
+      "pixels": null,
+      "effective_dpi": null,
+      "fonts": [
+        {
+          "font": "/SciFigF1",
+          "embedding": "embedded"
+        },
+        {
+          "font": "/SciFigF2",
+          "embedding": "embedded"
+        },
+        {
+          "font": "/SciFigF3",
+          "embedding": "embedded"
+        }
+      ],
+      "color_space": "RGB (DeviceRGB)"
+    },
+    {
+      "path": "figure.png",
+      "format": "png",
+      "engine": "pillow-backend",
+      "bytes": 84705,
+      "page_mm": null,
+      "pixels": [
+        2161,
+        1240
+      ],
+      "effective_dpi": 300,
+      "fonts": null,
+      "color_space": null
+    }
+  ]
 }
