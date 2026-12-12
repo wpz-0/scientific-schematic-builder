@@ -1,0 +1,1 @@
+{"case_id":"demo-only","output_contract":{"required":["case_id","main_result","evidence","exports","uncertainty","change_records","review_note"],"properties":{"exports":{"type":"array"}}}}

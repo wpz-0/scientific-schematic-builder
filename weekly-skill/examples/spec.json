@@ -1,0 +1,22 @@
+{
+ "title":"Signal model and independent measurements","dpi":144,"width_px":960,
+ "refs":{
+  "a":{"file":"source.txt","loc":"L2","quote":"input X activates relay Y. Gate Z inhibits relay Y."},
+  "b":{"file":"source.txt","loc":"L3","quote":"A return effect from Y to X is hypothetical and its sign is unknown."},
+  "c":{"file":"values.csv","loc":"header and records 1–4","data":true},
+  "u":{"file":"source.txt","loc":"L4","quote":"two probe readings (mV) by elapsed time (s)"}
+ },
+ "panels":[
+  {"title":"A   Competing inputs","subtitle":"Model of relay Y  /  return effect unresolved",
+   "nodes":[{"id":"x","label":"Input X","kind":"condition","refs":["a"]},{"id":"y","label":"Relay Y","kind":"other","refs":["a"]},{"id":"z","label":"Gate Z","kind":"condition","refs":["a"]}],
+   "edges":[{"id":"xy","from":"x","to":"y","type":"activate","refs":["a"]},{"id":"zy","from":"z","to":"y","type":"inhibit","refs":["a"]},{"id":"yx","from":"y","to":"x","type":"regulate","uncertain":true,"refs":["b"]}]
+  },
+  {"title":"B   Probe signals","subtitle":"Unequal time intervals  /  missing readings break the line",
+   "chart":{"file":"values.csv","x":"Time","y":["Probe A","Probe B"],"kind":"line","xlabel":"Elapsed time (s)","ylabel":"Signal (mV)","refs":["c","u"]}}
+ ],
+ "conclusion":"X activates Y and Z inhibits Y in the stated model. Probe identity is independent of the model.",
+ "uncertainty":["Y to X is tentative. Probe A is missing at 3 s."],
+ "changes":[{"id":"create","reason":"Map reported directions and readings to separate panels.","refs":["a","b","c","u"]}],
+ "result":{"review_note":"Illustrative output only. No inference of probe identity."},
+ "review":{"scope":"Synthetic demonstration. Inspect before release."},"status":"partial"
+}
