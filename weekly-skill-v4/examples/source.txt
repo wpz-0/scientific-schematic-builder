@@ -1,0 +1,5 @@
+Synthetic example for software testing only.
+In the model, input X activates relay Y. Gate Z inhibits relay Y.
+A return effect from Y to X is hypothetical and its sign is unknown.
+The table lists two probe readings (mV) by elapsed time (s). A gap means missing data.
+Edit request: change the heading from Draft to Revised. Preserve the key.
