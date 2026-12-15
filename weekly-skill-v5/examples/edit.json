@@ -1,0 +1,48 @@
+{
+  "edit": "draft.svg",
+  "preview_original": true,
+  "protect": [
+    "key"
+  ],
+  "refs": {
+    "req": {
+      "file": "source.txt",
+      "loc": "L5",
+      "quote": "change the heading from Draft to Revised"
+    },
+    "orig": {
+      "file": "draft.svg",
+      "loc": "#heading",
+      "quote": ">Draft</text>"
+    }
+  },
+  "changes": [
+    {
+      "id": "heading",
+      "old": ">Draft</text>",
+      "new": ">Revised</text>",
+      "reason": "requested revision",
+      "refs": [
+        "req",
+        "orig"
+      ],
+      "scope": "heading"
+    }
+  ],
+  "conclusion": "Revised heading only.",
+  "result": {
+    "review_note": "Compare the key with the original."
+  },
+  "review": {
+    "scope": "Synthetic patch demonstration"
+  },
+  "status": "partial",
+  "edit_regions": [
+    [
+      0.03,
+      0.08,
+      0.55,
+      0.5
+    ]
+  ]
+}
